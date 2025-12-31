@@ -1,0 +1,103 @@
+# Network Pharmacology Platform Configuration
+
+# Database Settings
+database:
+  path: "data/netpharm.db"
+  cache_expiry_days: 30
+  max_cache_size_mb: 1000
+
+# API Settings
+api:
+  # API keys (if required)
+  drugbank_api_key: ""  # Add your DrugBank API key
+  genecards_api_key: ""  # Add your GeneCards API key
+
+  # Rate limiting
+  max_requests_per_second: 2
+  retry_attempts: 3
+  retry_delay: 2
+  timeout: 30
+
+  # User agent for requests
+  user_agent: "NetworkPharmacologyPlatform/1.0"
+
+# Scraping Settings
+scraping:
+  # Browser settings for Selenium
+  headless: true
+  browser: "chrome"  # chrome or firefox
+  download_delay: 2
+  max_concurrent_requests: 1
+
+  # Retry settings
+  retry_times: 3
+  retry_http_codes: [500, 502, 503, 504, 408, 429]
+
+  # Timeout settings
+  page_load_timeout: 60
+  implicit_wait: 10
+
+# Analysis Settings
+analysis:
+  # Species
+  default_species: "human"
+  default_organism_id: 9606  # NCBI Taxonomy ID for Homo sapiens
+
+  # Target prediction
+  target_prediction:
+    confidence_threshold: 0.5
+    max_targets: 100
+
+  # PPI network
+  ppi_network:
+    confidence_score: 0.4  # STRING confidence score
+    max_interactors: 500
+    remove_disconnected: true
+
+  # Pathway enrichment
+  pathway_enrichment:
+    p_value_threshold: 0.05
+    fdr_correction: true
+    min_gene_set_size: 3
+    max_gene_set_size: 500
+
+# Visualization Settings
+visualization:
+  network:
+    layout: "spring"  # spring, circular, kamada_kawai, etc.
+    node_size_range: [20, 100]
+    edge_width_range: [1, 5]
+    color_scheme: "Set3"
+
+  plots:
+    figure_size: [12, 8]
+    dpi: 300
+    format: "png"  # png, svg, pdf
+
+# GUI Settings
+gui:
+  window_size: [1400, 900]
+  theme: "default"  # default, dark
+  font_size: 10
+
+# Web Settings
+web:
+  host: "0.0.0.0"
+  port: 5000
+  debug: false
+  max_upload_size_mb: 10
+  session_timeout: 3600
+
+# Logging Settings
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  log_file: "logs/netpharm.log"
+  max_file_size_mb: 10
+  backup_count: 5
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# Cache Settings
+cache:
+  enabled: true
+  backend: "sqlite"  # sqlite, redis, memory
+  ttl: 86400  # Time to live in seconds (24 hours)
